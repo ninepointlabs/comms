@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A pinned quick-line set now survives `/reload` and logout, per character (saved in `CommsCharDB`). `/comms set auto` or a right-click on the set tab still clears it. No schema change; characters without a saved pin stay automatic.
+
 ## v0.2.1 (2026-11-27)
 
 - The Combat row is optional (still on by default, also for existing settings). Settings › Quick lines has a "Show the Combat row" checkbox, and "When to show it" (On, always / On, only in groups / Off) keeps the groups mode.

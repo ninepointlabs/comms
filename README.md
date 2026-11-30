@@ -42,7 +42,7 @@ The quick-bar has two rows:
 How switching works:
 
 - Comms re-reads where you are on zoning, loading screens, group changes and the end of combat. **It never switches in combat:** a change mid-fight waits until combat ends, so the buttons never move under your mouse. If the game won't say (hidden values), the current set stays.
-- **Pin a set:** click the set tab (cycles), use Settings › Quick lines, or `/comms set world|party|raid`. A pin holds until `/comms set auto` (or right-click on the set tab), or until the next login or `/reload`.
+- **Pin a set:** click the set tab (cycles), use Settings › Quick lines, or `/comms set world|party|raid`. A pin holds until `/comms set auto` (or right-click on the set tab), also across `/reload` and logout. Each character keeps its own pin.
 - "Switch sets automatically" off: the set you last picked is used, also after logging in. Each situational set can be turned off; the next one that's on is used instead.
 - Edit every line (text, button label, channel, whisper/channel target) in `/comms quick`; one tab per set, plus Add a line / Remove / Reset.
 

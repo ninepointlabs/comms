@@ -8,9 +8,10 @@
 -- secret values keep the current set; Comms never guesses.
 --
 -- Pin: clicking the bar's set tab or /comms set world|party|raid pins a set
--- until /comms set auto (or the tab's right-click), or the next login or
--- /reload. With "Switch sets automatically" off, the last set picked is used
--- and remembered across logins.
+-- until /comms set auto (or the tab's right-click). The pin is saved per
+-- character (CommsCharDB.quickPin), so it survives /reload and logout. With
+-- "Switch sets automatically" off, the last set picked is used and
+-- remembered across logins.
 local _, ns = ...
 
 local Sets = {}
@@ -33,9 +34,21 @@ Sets.ALIASES = {
 
 local active      -- set key laid out on the bar (what clicks and keys fire)
 local pending     -- set waiting for combat to end
-local pinned      -- session pin (cleared at login / reload)
 
 local function S() return ns.DB.Settings().quick end
+
+-- The pin lives in the character's saved variables. Anything that isn't a
+-- situational set key (old or hand-edited data) counts as no pin.
+local function getPin()
+    local char = ns.db and ns.db.char
+    local key = char and char.quickPin
+    if type(key) == "string" and FALLBACK[key] then return key end
+    return nil
+end
+local function setPin(key)
+    local char = ns.db and ns.db.char
+    if char then char.quickPin = key end
+end
 
 -- known, a, b: known is false when the API is missing, errors or answers
 -- with a secret.
@@ -106,6 +119,7 @@ end
 function Sets.Wanted()
     local s = S()
     local want
+    local pinned = getPin()
     if pinned then want = pinned
     elseif s.auto then
         want = Sets.Detect()
@@ -118,7 +132,7 @@ end
 
 function Sets.Active() return active end
 function Sets.Pending() return pending end
-function Sets.Pinned() return pinned end
+function Sets.Pinned() return getPin() end
 
 function Sets.Lines(key)
     local set = S().sets[key or active or "world"]
@@ -156,12 +170,12 @@ end
 function Sets.Pick(key)
     local s = S()
     if key == "auto" then
-        pinned = nil
+        setPin(nil)
         s.auto = true
     else
         key = Sets.ALIASES[key or ""] or key
         if not FALLBACK[key] then return nil end
-        pinned = key
+        setPin(key)
         s.lastPicked = key
     end
     return Sets.Evaluate() or "same"
@@ -191,16 +205,17 @@ end
 -- Short line for /comms set and the Settings page.
 function Sets.Describe()
     local name = active and Sets.NAMES[active] or "none (all sets off)"
-    local how = pinned and "pinned (until /comms set auto or next login)"
+    local how = getPin() and "pinned (until /comms set auto)"
         or (S().auto and "automatic" or "manual (auto switching off)")
     local tail = pending and ("; switches to " .. Sets.NAMES[pending] .. " when combat ends") or ""
     return ("Quick lines: %s, %s%s."):format(name, how, tail)
 end
 
+-- Login / reload: the saved pin (if any) is kept.
 function Sets.Init()
-    active, pending, pinned = nil, nil, nil
+    active, pending = nil, nil
     Sets.Evaluate()
 end
 
 -- Tests only.
-function Sets._Reset() active, pending, pinned = nil, nil, nil end
+function Sets._Reset() active, pending = nil, nil; setPin(nil) end

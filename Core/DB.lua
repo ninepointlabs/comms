@@ -199,6 +199,7 @@ DB.charDefaults = {
     role = "DPS",
     window = { tab = "whispers" },
     layout = {},
+    quickPin = nil,         -- pinned quick-line set (world/party/raid); nil = not pinned
 }
 
 local function copyLines(list)
