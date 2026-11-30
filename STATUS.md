@@ -7,6 +7,14 @@
 - Texts updated: `/comms set` status, Settings › Quick lines note, README, CHANGELOG (Unreleased).
 - Headless: 58/58 with `lua5.1` and `luajit`, syntax clean. In-game check still to do: pin a set, `/reload`, log out and back in; check another character isn't pinned.
 
+**Release v0.2.2 (2026-11-30, on Tim's OK: "Merge PR #4 and cut v0.2.2"):**
+- `omaforge clients`: Forever `1.60.1.71139`, Interface `16001`, matching both TOCs.
+- Release commit `8f8bd6c` (CHANGELOG `## v0.2.2 (2026-11-30)`, README status, STATUS) on top of merge `c4d9217`. Test workflow **pass** (run 46442385059). Locally 58/58 with `lua5.1` and `luajit`, syntax check clean.
+- Annotated tag `v0.2.2` → `8f8bd6c`. Release workflow (BigWigs packager) **pass** (run 46442468691). Release: https://github.com/ninepointlabs/comms/releases/tag/v0.2.2, published 2026-11-30 14:45:22 UTC.
+  - Assets: `Comms-v0.2.2.zip` and `release.json` (`flavor: forever`, `interface: 16001`). Downloaded and checked: both TOCs `## Version: v0.2.2` / `## Interface: 16001`; all 60 TOC entries present; Core/Modules/UI/Media/Bindings.xml match git exactly; no tests, tools, docs, BRIEF, STATUS or README.
+  - Packager notes replaced with highlights, upgrade note (no migration) and install/update steps. No autonomix-cli line (no Linux executables).
+- GitHub `releases/latest` = v0.2.2. `omaforge search`/`check` (read-only) still answered v0.2.1 from OmaForge's HTTP cache right after publishing; re-check later. I didn't run `omaforge install`/`update`. Nothing touched the live AddOns folder or WTF/SavedVariables.
+
 ---
 
 # STATUS: Comms v0.2.1, optional Combat row + `/comms combat` (2026-11-27)
