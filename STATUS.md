@@ -1,3 +1,14 @@
+# STATUS: Comms, pin survives /reload and logout (2026-11-30, unreleased)
+
+**Branch:** `feat/persistent-pin` → `main`, PR open, not merged. Tim's answer to open question 1 from v0.2.0: "Keep pins across /reload and logout, per character".
+
+- `Modules/QuickSets.lua`: the pin is stored in `CommsCharDB.quickPin` (`world`/`party`/`raid`; anything else reads as no pin) instead of a session local. `Sets.Init()` keeps it; `/comms set auto`, the tab's right-click and Settings › Automatic clear it.
+- `Core/DB.lua`: `quickPin = nil` documented in `DB.charDefaults`. No schema bump (still 2); characters without a saved pin stay automatic.
+- Texts updated: `/comms set` status, Settings › Quick lines note, README, CHANGELOG (Unreleased).
+- Headless: 58/58 with `lua5.1` and `luajit`, syntax clean. In-game check still to do: pin a set, `/reload`, log out and back in; check another character isn't pinned.
+
+---
+
 # STATUS: Comms v0.2.1, optional Combat row + `/comms combat` (2026-11-27)
 
 **PR:** https://github.com/ninepointlabs/comms/pull/3 **merged into `main` on 2026-11-27 18:58 CT** by Tim (merge commit `9d282ad`, regular merge). Released as **v0.2.1** (see Release below). Brief: `designer-briefs/comms-combat-row-optional.md`.

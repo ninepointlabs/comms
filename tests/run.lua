@@ -1399,7 +1399,7 @@ test("combat row: clicks on a still-visible row do nothing once it's off mid-fig
     settle()
 end)
 
-test("quick sets: /comms set pins, auto clears; per-set enable; tab cycles; pin ends at login", function()
+test("quick sets: /comms set pins, auto clears; per-set enable; tab cycles; pin survives login", function()
     settle()
     M.printed = {}
     SlashCmdList.COMMS("set party")
@@ -1428,9 +1428,22 @@ test("quick sets: /comms set pins, auto clears; per-set enable; tab cycles; pin 
     S.combat = false
     M.Fire("PLAYER_REGEN_ENABLED")
     eq(ns.QuickSets.Active(), "world")
-    -- A login (or /reload) clears the pin.
+    -- A login (or /reload) keeps the pin: it's saved per character.
+    eq(CommsCharDB.quickPin, "world")
+    ns.QuickSets.Init()
+    eq(ns.QuickSets.Pinned(), "world"); eq(ns.QuickSets.Active(), "world")
+    -- Saved variables round trip (logout/login): DB.Init keeps it.
+    CommsDB, CommsCharDB = ns.DB.Init(CommsDB, CommsCharDB)
+    ns.QuickSets.Init()
+    eq(ns.QuickSets.Pinned(), "world"); eq(ns.QuickSets.Active(), "world", "pin beats raid context")
+    -- Junk in the saved pin counts as no pin.
+    CommsCharDB.quickPin = "combat"
+    eq(ns.QuickSets.Pinned(), nil)
+    CommsCharDB.quickPin = 7
     ns.QuickSets.Init()
     eq(ns.QuickSets.Pinned(), nil); eq(ns.QuickSets.Active(), "raid")
+    SlashCmdList.COMMS("set auto")
+    eq(CommsCharDB.quickPin, nil, "auto clears the saved pin")
     -- Tab: click cycles (pins), right-click back to auto.
     local tab = CommsQuickBar.tab
     tab.__scripts.OnClick(tab, "LeftButton")
@@ -1461,7 +1474,9 @@ test("quick sets: /comms set pins, auto clears; per-set enable; tab cycles; pin 
     -- Auto off: the last pick, kept across logins.
     SlashCmdList.COMMS("set world")
     Q().auto = false
+    CommsCharDB.quickPin = nil -- another character: same account settings, no pin
     ns.QuickSets.Init()
+    eq(ns.QuickSets.Pinned(), nil)
     eq(ns.QuickSets.Active(), "world", "manual mode keeps the last pick")
     eq(Q().lastPicked, "world")
     Q().auto = true
