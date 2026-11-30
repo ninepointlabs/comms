@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.2 (2026-11-30)
 
 - A pinned quick-line set now survives `/reload` and logout, per character (saved in `CommsCharDB`). `/comms set auto` or a right-click on the set tab still clears it. No schema change; characters without a saved pin stay automatic.
 

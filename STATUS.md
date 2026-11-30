@@ -1,6 +1,6 @@
-# STATUS: Comms, pin survives /reload and logout (2026-11-30, unreleased)
+# STATUS: Comms v0.2.2, pin survives /reload and logout (2026-11-30)
 
-**Branch:** `feat/persistent-pin` → `main`, PR open, not merged. Tim's answer to open question 1 from v0.2.0: "Keep pins across /reload and logout, per character".
+**PR:** https://github.com/ninepointlabs/comms/pull/4 **merged into `main` on 2026-11-30** (merge commit `c4d9217`, regular merge, on Tim's OK: "Merge PR #4 and cut v0.2.2"). Released as **v0.2.2**. Tim's answer to open question 1 from v0.2.0: "Keep pins across /reload and logout, per character".
 
 - `Modules/QuickSets.lua`: the pin is stored in `CommsCharDB.quickPin` (`world`/`party`/`raid`; anything else reads as no pin) instead of a session local. `Sets.Init()` keeps it; `/comms set auto`, the tab's right-click and Settings › Automatic clear it.
 - `Core/DB.lua`: `quickPin = nil` documented in `DB.charDefaults`. No schema bump (still 2); characters without a saved pin stay automatic.
